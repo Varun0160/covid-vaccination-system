@@ -187,3 +187,62 @@ function redirectIfLoggedIn(role, dashboardPage) {
         window.location.href = dashboardPage;
     }
 }
+
+// ================= Forgot / reset password =================
+function currentPortal() {
+    return new URLSearchParams(window.location.search).get("portal") === "admin" ? "admin" : "user";
+}
+
+async function submitForgot(event) {
+    event.preventDefault();
+    clearMessage();
+
+    const button = event.target.querySelector("button[type=submit]");
+    const email = document.getElementById("email").value.trim();
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+    try {
+        const result = await postJson("/api/auth/" + currentPortal() + "/forgot-password", { email });
+        if (result.ok) {
+            showMessage(result.data?.message || "If that email is registered, a reset link has been sent.", "success");
+        } else {
+            showMessage(result.data?.message || "Request failed", "error");
+        }
+    } catch (e) {
+        showMessage("Cannot reach the server. Is the backend running?", "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Send reset link";
+    }
+}
+
+async function submitReset(event, token) {
+    event.preventDefault();
+    clearMessage();
+
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    if (password !== confirm) {
+        showMessage("Passwords do not match", "error");
+        return;
+    }
+
+    const button = event.target.querySelector("button[type=submit]");
+    button.disabled = true;
+    button.textContent = "Saving...";
+    try {
+        const result = await postJson("/api/auth/reset-password", { token, newPassword: password });
+        if (result.ok) {
+            showMessage("Password changed. Redirecting to login...", "success");
+            const page = result.data.role === "ADMIN" ? "admin-login.html" : "user-login.html";
+            setTimeout(() => { window.location.href = page; }, 1500);
+            return;                       // keep the button disabled while redirecting
+        }
+        showMessage(result.data?.message || "Could not reset the password", "error");
+    } catch (e) {
+        showMessage("Cannot reach the server. Is the backend running?", "error");
+    }
+    button.disabled = false;
+    button.textContent = "Change password";
+}

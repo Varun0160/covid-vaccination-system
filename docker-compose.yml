@@ -10,6 +10,13 @@
         - "3307:3306"
       volumes:
         - vaccine_data:/var/lib/mysql
+    mailpit:
+      image: axllent/mailpit
+      container_name: vaccine-mailpit
+      restart: unless-stopped
+      ports:
+        - "8025:8025"   # web inbox
+        - "1025:1025"   # SMTP the app sends to
 
   volumes:
     vaccine_data:
