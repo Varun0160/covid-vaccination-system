@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Vaccination Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+<div class="auth-wrapper">
+    <div class="card">
+        <h1>Admin Login</h1>
+        <p class="subtitle">Authorized staff only.</p>
+
+        <div id="message" class="message"></div>
+
+        <form onsubmit="submitLogin(event, '/api/auth/admin/login', 'admin-dashboard.html')">
+            <div class="form-group">
+                <label for="email">Admin email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <div class="links">
+            <a href="user-login.html">&larr; Back to user login</a>
+        </div>
+    </div>
+</div>
+<script src="js/auth.js"></script>
+</body>
+</html>

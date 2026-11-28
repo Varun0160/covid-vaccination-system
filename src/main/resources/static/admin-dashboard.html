@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Vaccination Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+<div class="topbar">
+    <h2>Admin Panel</h2>
+    <button class="btn btn-outline btn-small" onclick="logout()">Logout</button>
+</div>
+<div class="container">
+    <div class="panel">
+        <h3>Token test</h3>
+        <p style="margin-bottom:12px">Response from <code>GET /api/admin/summary</code>:</p>
+        <pre id="output">Loading...</pre>
+    </div>
+</div>
+<script src="js/auth.js"></script>
+<script>
+    requireRole("ADMIN", "admin-login.html");
+
+    authFetch("/api/admin/summary")
+        .then(res => res.json())
+        .then(data => { document.getElementById("output").textContent = JSON.stringify(data, null, 2); });
+</script>
+</body>
+</html>
