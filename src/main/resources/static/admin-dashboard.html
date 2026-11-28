@@ -5,26 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel | Vaccination Portal</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:,">
 </head>
 <body class="admin">
 <div class="topbar">
     <h2>Admin Panel</h2>
     <button class="btn btn-outline btn-small" onclick="logout()">Logout</button>
 </div>
-<div class="container">
+
+<div class="container wide">
+    <div id="message" class="message"></div>
+
+    <div class="stats">
+        <div class="stat"><div class="num" id="stat-total">-</div><div class="lbl">Total users</div></div>
+        <div class="stat"><div class="num" id="stat-full">-</div><div class="lbl">Fully vaccinated</div></div>
+        <div class="stat"><div class="num" id="stat-partial">-</div><div class="lbl">Partially vaccinated</div></div>
+        <div class="stat"><div class="num" id="stat-none">-</div><div class="lbl">Not vaccinated</div></div>
+    </div>
+
     <div class="panel">
-        <h3>Token test</h3>
-        <p style="margin-bottom:12px">Response from <code>GET /api/admin/summary</code>:</p>
-        <pre id="output">Loading...</pre>
+        <h3>Users</h3>
+        <div class="toolbar">
+            <input type="text" id="search" placeholder="Search by name or email">
+            <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option value="FULLY_VACCINATED">Fully vaccinated</option>
+                <option value="PARTIALLY_VACCINATED">Partially vaccinated</option>
+                <option value="NOT_VACCINATED">Not vaccinated</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th><th>Email</th><th>Phone</th>
+                    <th>Vaccine A</th><th>Vaccine B</th><th>Overall</th>
+                </tr>
+                </thead>
+                <tbody id="rows">
+                <tr><td colspan="6" class="empty">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
-<script src="js/auth.js"></script>
-<script>
-    requireRole("ADMIN", "admin-login.html");
 
-    authFetch("/api/admin/summary")
-        .then(res => res.json())
-        .then(data => { document.getElementById("output").textContent = JSON.stringify(data, null, 2); });
-</script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

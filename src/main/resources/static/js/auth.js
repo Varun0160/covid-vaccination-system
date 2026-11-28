@@ -136,3 +136,54 @@ async function submitRegister(event) {
     button.disabled = false;
     button.textContent = "Register";
 }
+
+
+// ================= Shared dashboard helpers =================
+
+// Create an element safely: el("p", "muted", "some text")
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+// Read the "message" field of an error response from the backend
+async function errorText(res, fallback) {
+    try {
+        const data = await res.json();
+        return data.message || fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
+// Show a message that disappears after 5 seconds
+let flashTimer;
+function flash(text, type) {
+    showMessage(text, type);
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(clearMessage, 5000);
+}
+
+// Colored label for a status
+const STATUS_LABEL = {
+    COMPLETED: "Completed",
+    BOOKED: "Booked",
+    PENDING: "Pending",
+    LOCKED: "Locked",
+    FULLY_VACCINATED: "Fully vaccinated",
+    PARTIALLY_VACCINATED: "Partially vaccinated",
+    NOT_VACCINATED: "Not vaccinated"
+};
+
+function badge(status) {
+    return el("span", "badge " + status.toLowerCase(), STATUS_LABEL[status] || status);
+}
+
+// On a login page: if the right kind of session already exists, skip the login form
+function redirectIfLoggedIn(role, dashboardPage) {
+    if (getToken() && getRole() === role) {
+        window.location.href = dashboardPage;
+    }
+}
